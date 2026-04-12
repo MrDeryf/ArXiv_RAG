@@ -1,0 +1,16 @@
+﻿Запрос,Индекс,Полнота,Время работы (мс),Размер индекса (МБ),k
+multi-agent reinforcement learning,FLAT,1.0,138.13,1924.3,100
+multi-agent reinforcement learning,HNSW,0.82,3.36,2200.4,100
+multi-agent reinforcement learning,IVF,0.82,6.21,1933.9,100
+policy sharing in dynamical systems,FLAT,1.0,141.86,1924.3,100
+policy sharing in dynamical systems,HNSW,0.47,0.82,2200.4,100
+policy sharing in dynamical systems,IVF,0.65,4.71,1933.9,100
+genetic algorithms for optimization,FLAT,1.0,138.61,1924.3,100
+genetic algorithms for optimization,HNSW,0.64,0.62,2200.4,100
+genetic algorithms for optimization,IVF,0.68,2.06,1933.9,100
+neural network training methods,FLAT,1.0,139.86,1924.3,100
+neural network training methods,HNSW,0.74,0.71,2200.4,100
+neural network training methods,IVF,0.84,6.47,1933.9,100
+transfer learning in deep networks,FLAT,1.0,140.44,1924.3,100
+transfer learning in deep networks,HNSW,0.75,0.58,2200.4,100
+transfer learning in deep networks,IVF,0.57,6.32,1933.9,100
