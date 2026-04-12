@@ -1,0 +1,52 @@
+chunking:
+  target_chunk_size: 1200   # символов (~200-300 слов). Подбирается под контекст эмбеддера
+  overlap_ratio: 0.1       # 10% перекрытия (~80 символов)
+  min_chunk_size: 150      # отбрасываем слишком короткие фрагменты
+
+embedding:
+  model_name: "jinaai/jina-embeddings-v5-text-nano"
+  embedding_dim: 384
+  normalize: true
+  device: "cuda"  # или "cpu"
+  batch_size: 512  # для генерации эмбеддингов
+
+finetune:
+  use_contrastive: true
+  loss_type: "multiple_negatives_ranking"
+  epochs: 3
+  batch_size: 32
+  learning_rate: 2e-5
+  warmup_steps: 100
+  use_synthetic_questions: false  # включить, если есть LLM-клиент
+
+faiss:
+  metric: "ip"  # inner product для нормализованных векторов (косинусное сходство)
+  
+  # Список индексов для создания
+  index_types: ["flat", "hnsw", "ivf"]
+  
+  # Параметры HNSW
+  hnsw_m: 32
+  hnsw_ef_construction: 200
+  hnsw_ef_search: 50 
+  
+  # Параметры IVF
+  ivf_nlist: 1000
+  ivf_nprobe: 10
+  ivf_train_sample: 50000
+
+  index_type: "ivf"  # или тот, что показал лучший результат в бенчмарке
+  retrieve_k: 50      # сколько чанков брать из FAISS
+  rerank_k: 10        # сколько оставлять после реранкера
+
+
+generator:
+  model: "qwen2.5-3b-instruct"
+  base_url: "http://localhost:11434"
+
+
+paths:
+  papers_text: "Data/papers_with_text.json"
+  papers_meta: "Data/papers_for_analysis.jsonl"
+  papers_abstracts: "Data/titles_and_abstracts.json"
+  output_dir: "Data/processed"
