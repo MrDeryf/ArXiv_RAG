@@ -37,7 +37,7 @@ def create_text_index(text_path: str) -> Dict[str, str]:
         if item["id"] and item["full_text"]:
             text_index[item["id"]] = item["full_text"]
 
-    print(f"✅ Проиндексировано {len(text_index)} статей")
+    print(f" Проиндексировано {len(text_index)} статей")
 
     return text_index
 
