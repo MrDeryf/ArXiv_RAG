@@ -2,3 +2,5 @@
 /.venv
 __pycache__
 /model
+arxiv_rag_app
+arxiv_rag_app.zip

@@ -7,7 +7,7 @@ embedding:
   model_name: "jinaai/jina-embeddings-v5-text-nano"
   embedding_dim: 384
   normalize: true
-  device: "cuda"  # или "cpu"
+  device: "cpu"  # или "cuda"
   batch_size: 512  # для генерации эмбеддингов
 
 finetune:
@@ -41,11 +41,15 @@ faiss:
 
 
 generator:
-  model: "qwen2.5-3b-instruct"
-  base_url: "http://localhost:11434"
+  model: "Qwen/Qwen2.5-3B-Instruct"
 
 
 paths:
+  # Данные для запуска приложения
+  index_dir: "Data/faiss_index_ivf"        # папка FAISS-индекса (index.faiss, metadata.jsonl, config.json)
+  embedder_dir: "model/finetuned-embedder" # дообученный SentenceTransformer
+
+  # Данные для офлайн-пайплайна (препроцессинг/обучение)
   papers_text: "Data/papers_with_text.json"
   papers_meta: "Data/papers_for_analysis.jsonl"
   papers_abstracts: "Data/titles_and_abstracts.json"

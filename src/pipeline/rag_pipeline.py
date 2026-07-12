@@ -12,11 +12,10 @@ class RAGPipeline:
     def __init__(self, config: dict):
         emb = config["embedding"]
         faiss = config["faiss"]
+        paths = config["paths"]
 
-        index_path = "/kaggle/input/datasets/fedorshadaev/index-and-model/faiss_index_ivf/faiss_index_ivf"
-        model_path = (
-            "/kaggle/input/datasets/fedorshadaev/index-and-model/finetuned-embedder"
-        )
+        index_path = paths["index_dir"]
+        model_path = paths["embedder_dir"]
         # 1. Инициализация компонентов
         self.retriever = FAISSRetriever(
             index_path=index_path,
